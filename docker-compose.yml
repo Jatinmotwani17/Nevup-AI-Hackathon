@@ -1,0 +1,20 @@
+services:
+  prism:
+    image: stoplight/prism:5
+    command: mock -h 0.0.0.0 /tmp/nevup_openapi.yaml
+    ports:
+      - "4010:4010"
+    volumes:
+      - ./nevup_openapi.yaml:/tmp/nevup_openapi.yaml:ro
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - prism
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4010
+      NEVUP_JWT_SECRET: 97791d4db2aa5f689c3cc39356ce35762f0a73aa70923039d8ef72a2840a1b02
+    ports:
+      - "3000:3000"
