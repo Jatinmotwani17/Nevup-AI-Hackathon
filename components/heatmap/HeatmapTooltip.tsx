@@ -9,7 +9,7 @@ interface HeatmapTooltipProps {
 export function HeatmapTooltip({ point, x, y }: HeatmapTooltipProps) {
   return (
     <div
-      className="pointer-events-none absolute z-10 w-56 rounded-lg border border-slate-300 bg-white p-3 text-xs shadow-lg"
+      className="pointer-events-none absolute z-10 w-56 rounded-lg border border-slate-200 bg-white/90 p-3 text-xs shadow-lg"
       style={{ left: x, top: y }}
       role="tooltip"
     >

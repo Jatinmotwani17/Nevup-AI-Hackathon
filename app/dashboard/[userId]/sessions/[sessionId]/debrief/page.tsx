@@ -40,12 +40,13 @@ export default function DebriefPage({
         <Sidebar userId={userId} />
         <div className="space-y-4">
           {!token ? (
-            <section className="card p-4">
-              <p className="text-sm text-slate-700">Generate JWT before debrief submission and coaching stream.</p>
+            <section className="card p-4 fade-up">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Access</p>
+              <p className="mt-2 text-sm text-slate-700">Generate JWT before debrief submission and coaching stream.</p>
               <button
                 type="button"
                 onClick={() => login({ userId, name: "Trader" })}
-                className="mt-3 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white"
+                className="btn btn-primary mt-3"
               >
                 Generate JWT
               </button>

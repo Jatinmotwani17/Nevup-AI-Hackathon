@@ -74,8 +74,8 @@ export function BehavioralHeatmap({
   const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
   return (
-    <section className="card relative overflow-x-auto p-4">
-      <h2 className="text-lg font-bold">90-Day Behavioral Heatmap</h2>
+    <section className="card relative overflow-x-auto p-5 fade-up">
+      <h2 className="text-lg font-semibold">90-Day Behavioral Heatmap</h2>
       <p className="mt-1 text-sm text-slate-600">
         Darker green indicates stronger behavior score from win-rate and plan adherence.
       </p>

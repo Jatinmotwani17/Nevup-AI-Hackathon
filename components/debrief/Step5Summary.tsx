@@ -18,7 +18,7 @@ export function Step5Summary({
       <h2 className="text-xl font-bold">Step 5: Save Debrief</h2>
       <p className="mt-2 text-sm text-slate-600">Review your answers and submit to complete this session.</p>
 
-      <dl className="mt-4 space-y-3 rounded-lg border border-slate-200 p-4 text-sm">
+      <dl className="mt-4 space-y-3 rounded-lg border border-slate-200 bg-white/70 p-4 text-sm">
         <div>
           <dt className="font-semibold text-slate-700">Mood</dt>
           <dd className="capitalize text-slate-600">{value.overallMood}</dd>

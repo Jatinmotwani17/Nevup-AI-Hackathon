@@ -37,10 +37,11 @@ export default function HomePage() {
     <main className="min-h-screen pb-10">
       <Header />
       <section className="shell mt-8">
-        <div className="card p-6">
-          <h1 className="text-2xl font-black tracking-tight text-slate-900">Select Trader</h1>
-          <p className="mt-2 text-slate-600">
-            Seed dataset loaded from provided file. Generate JWT and open dashboard.
+        <div className="card card-strong p-6 fade-up">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Starter Kit</p>
+          <h1 className="mt-2 text-3xl font-semibold text-slate-900">Select Trader</h1>
+          <p className="mt-2 text-sm text-slate-600">
+            Seed dataset loaded from file. Generate a JWT and open the dashboard.
           </p>
         </div>
 
@@ -60,9 +61,9 @@ export default function HomePage() {
 
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {traders.map((trader) => (
-            <li key={trader.userId} className="card p-4">
-              <h2 className="text-lg font-bold text-slate-900">{trader.name}</h2>
-              <p className="mt-1 text-sm text-slate-600">{trader.description}</p>
+            <li key={trader.userId} className="card p-5 fade-up">
+              <h2 className="text-lg font-semibold text-slate-900">{trader.name}</h2>
+              <p className="mt-2 text-sm text-slate-600">{trader.description}</p>
               <p className="mt-3 text-xs text-slate-500">
                 Sessions: {trader.stats.totalSessions} · Trades: {trader.stats.totalTrades}
               </p>
@@ -71,13 +72,13 @@ export default function HomePage() {
                   type="button"
                   disabled={authLoading}
                   onClick={() => login({ userId: trader.userId, name: trader.name })}
-                  className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800 disabled:opacity-50"
+                  className="btn btn-outline"
                 >
                   Generate JWT
                 </button>
                 <Link
                   href={`/dashboard/${trader.userId}`}
-                  className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white"
+                  className="btn btn-primary"
                 >
                   Open Dashboard
                 </Link>

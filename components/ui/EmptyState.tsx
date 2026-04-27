@@ -5,9 +5,10 @@ interface EmptyStateProps {
 
 export function EmptyState({ title = "No data yet", message }: EmptyStateProps) {
   return (
-    <section className="card p-6 text-center" role="status" aria-live="polite">
-      <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
-      <p className="mt-2 text-slate-600">{message}</p>
+    <section className="card p-6 text-center fade-up" role="status" aria-live="polite">
+      <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Status</p>
+      <h2 className="mt-2 text-lg font-semibold text-slate-900">{title}</h2>
+      <p className="mt-2 text-sm text-slate-600">{message}</p>
     </section>
   );
 }

@@ -19,9 +19,7 @@ export function Step2Emotions({ value, onChange }: Step2EmotionsProps) {
           return (
             <label
               key={mood}
-              className={`flex cursor-pointer items-center justify-between rounded-lg border px-3 py-3 ${
-                selected ? "border-teal-700 bg-teal-50" : "border-slate-300 bg-white"
-              }`}
+              className={`option-card ${selected ? "option-card-selected" : ""}`}
             >
               <span className="font-medium capitalize">{mood}</span>
               <input

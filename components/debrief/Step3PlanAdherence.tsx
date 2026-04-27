@@ -23,7 +23,7 @@ export function Step3PlanAdherence({
             value={keyMistake}
             onChange={(event) => onChange({ keyMistake: event.target.value })}
             rows={3}
-            className="mt-2 w-full rounded-lg border border-slate-300 p-3"
+            className="input mt-2"
             maxLength={1000}
           />
         </label>
@@ -34,7 +34,7 @@ export function Step3PlanAdherence({
             value={keyLesson}
             onChange={(event) => onChange({ keyLesson: event.target.value })}
             rows={3}
-            className="mt-2 w-full rounded-lg border border-slate-300 p-3"
+            className="input mt-2"
             maxLength={1000}
           />
         </label>

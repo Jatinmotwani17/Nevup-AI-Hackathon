@@ -10,12 +10,12 @@ export function LoadingState({ label = "Loading...", fullScreen = false }: Loadi
       role="status"
       aria-live="polite"
     >
-      <div className="card flex items-center gap-3 px-4 py-3">
+      <div className="card flex items-center gap-3 px-5 py-3">
         <span
-          className="h-5 w-5 animate-spin rounded-full border-2 border-teal-700 border-r-transparent"
+          className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-600 border-r-transparent"
           aria-hidden
         />
-        <p className="font-medium text-slate-700">{label}</p>
+        <p className="text-sm font-semibold text-slate-700">{label}</p>
       </div>
     </div>
   );

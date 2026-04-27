@@ -62,7 +62,7 @@ export function DebriefWizard({ userId, session, token }: DebriefWizardProps) {
 
   return (
     <section
-      className="card p-5"
+      className="card p-5 fade-up"
       onKeyDown={(event) => {
         if (event.key === "Escape" && step > 1) {
           setStep((current) => current - 1);
@@ -75,7 +75,7 @@ export function DebriefWizard({ userId, session, token }: DebriefWizardProps) {
           const active = step >= current;
           return (
             <li key={label} className="text-center text-xs">
-              <div className={`h-2 rounded-full ${active ? "bg-teal-700" : "bg-slate-200"}`} />
+              <div className={`h-2 rounded-full ${active ? "bg-emerald-600" : "bg-slate-200"}`} />
               <span className="mt-2 block text-slate-600">{label}</span>
             </li>
           );
@@ -117,7 +117,7 @@ export function DebriefWizard({ userId, session, token }: DebriefWizardProps) {
           type="button"
           onClick={() => setStep((current) => Math.max(1, current - 1))}
           disabled={step === 1 || submitting}
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold disabled:opacity-50"
+          className="btn btn-ghost disabled:opacity-50"
         >
           Previous
         </button>
@@ -128,7 +128,7 @@ export function DebriefWizard({ userId, session, token }: DebriefWizardProps) {
               type="button"
               onClick={() => setStep((current) => Math.min(5, current + 1))}
               disabled={!canContinue}
-              className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="btn btn-primary disabled:opacity-50"
             >
               Next
             </button>
@@ -137,7 +137,7 @@ export function DebriefWizard({ userId, session, token }: DebriefWizardProps) {
               type="button"
               onClick={onSubmit}
               disabled={submitting || submitted}
-              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="btn btn-primary disabled:opacity-50"
             >
               {submitted ? "Saved" : "Submit Debrief"}
             </button>
@@ -145,7 +145,7 @@ export function DebriefWizard({ userId, session, token }: DebriefWizardProps) {
 
           <Link
             href={`/dashboard/${userId}`}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold"
+            className="btn btn-outline"
           >
             Back to dashboard
           </Link>

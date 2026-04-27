@@ -55,12 +55,13 @@ export default function HeatmapPage({ params }: { params: Promise<{ userId: stri
         <Sidebar userId={userId} />
         <div>
           {!token ? (
-            <section className="card mb-4 p-4">
-              <p className="text-sm text-slate-700">Generate a JWT token before fetching metrics.</p>
+            <section className="card mb-4 p-4 fade-up">
+              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Access</p>
+              <p className="mt-2 text-sm text-slate-700">Generate a JWT token before fetching metrics.</p>
               <button
                 type="button"
                 onClick={() => login({ userId, name: trader?.name || "Trader" })}
-                className="mt-3 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white"
+                className="btn btn-primary mt-3"
               >
                 Generate JWT
               </button>
