@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
-import { useParams } from "next/navigation";
+import { use, useMemo } from "react";
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { BehavioralHeatmap } from "@/components/heatmap/BehavioralHeatmap";
@@ -13,9 +12,8 @@ import { getSeedTrader } from "@/lib/seed";
 import { useEffect, useState } from "react";
 import type { SeedTrader } from "@/types/api";
 
-export default function HeatmapPage() {
-  const params = useParams();
-  const userId = params?.userId as string;
+export default function HeatmapPage({ params }: { params: Promise<{ userId: string }> }) {
+  const { userId } = use(params);
   const { token, login } = useAuth(userId);
   const [trader, setTrader] = useState<SeedTrader | null>(null);
   const [seedError, setSeedError] = useState<string | null>(null);

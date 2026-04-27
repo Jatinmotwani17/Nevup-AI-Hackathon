@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -13,9 +12,8 @@ import { getUserProfile } from "@/lib/api";
 import { getSeedTrader } from "@/lib/seed";
 import type { BehavioralProfile, SeedTrader } from "@/types/api";
 
-export default function DashboardPage() {
-  const params = useParams();
-  const userId = params?.userId as string;
+export default function DashboardPage({ params }: { params: Promise<{ userId: string }> }) {
+  const { userId } = use(params);
   const [trader, setTrader] = useState<SeedTrader | null>(null);
   const [profile, setProfile] = useState<BehavioralProfile | null>(null);
   const [error, setError] = useState<string | null>(null);

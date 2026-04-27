@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { use, useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { DebriefWizard } from "@/components/debrief/DebriefWizard";
@@ -12,10 +11,12 @@ import { useSessionData } from "@/hooks/useSessionData";
 import { getSeedSession } from "@/lib/seed";
 import type { SessionSummary } from "@/types/api";
 
-export default function DebriefPage() {
-  const params = useParams();
-  const userId = params?.userId as string;
-  const sessionId = params?.sessionId as string;
+export default function DebriefPage({
+  params,
+}: {
+  params: Promise<{ userId: string; sessionId: string }>;
+}) {
+  const { userId, sessionId } = use(params);
   const { token, login } = useAuth(userId);
   const { data, loading, error, retry } = useSessionData(sessionId, token);
   const [fallbackSession, setFallbackSession] = useState<SessionSummary | null>(null);
